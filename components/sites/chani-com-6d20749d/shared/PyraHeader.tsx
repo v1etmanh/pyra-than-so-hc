@@ -11,7 +11,6 @@ import {
   FiArrowUpRight,
   FiChevronDown,
   FiGrid,
-  FiImage,
   FiLogOut,
   FiMessageCircle,
   FiSun,
@@ -23,7 +22,6 @@ const nav = [
   ["indicators", "/indicators"],
   ["chat", "/chat"],
   ["love", "/love-compatibility"],
-  ["wallpaper", "/lucky-wallpaper"],
   ["account", "/account"],
 ] as const;
 
@@ -31,7 +29,6 @@ function getActivePath(pathname: string) {
   const normalizedPath = pathname.replace(/^\/(vi|en)(?=\/|$)/, "") || "/";
   if (normalizedPath === "/") return "/";
   if (normalizedPath === "/account") return "/account";
-  if (normalizedPath === "/lucky-wallpaper") return "/lucky-wallpaper";
   if (normalizedPath === "/chat") return "/chat";
   if (normalizedPath === "/love-compatibility") return "/love-compatibility";
   if (normalizedPath === "/indicators") return "/indicators";
@@ -175,15 +172,6 @@ export default function PyraHeader() {
                   >
                     <FiMessageCircle className="pyra-dropdown-icon" aria-hidden="true" />
                     <span>{t("aiChat")}</span>
-                  </Link>
-                  <Link
-                    href={localize("/lucky-wallpaper")}
-                    className="pyra-dropdown-item"
-                    onClick={() => setDropdownOpen(false)}
-                    role="menuitem"
-                  >
-                    <FiImage className="pyra-dropdown-icon" aria-hidden="true" />
-                    <span>{t("wallpaper")}</span>
                   </Link>
                   <Link
                     href={localize("/indicators")}

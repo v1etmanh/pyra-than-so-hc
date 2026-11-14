@@ -41,16 +41,6 @@ const slides: Slide[] = [
     image: `${ASSET}/hero-numerology-2.jpg`,
     tone: "light",
   },
-  {
-    eyebrow: "Create an atmosphere for change",
-    title: "Make it yours",
-    description:
-      "Turn your numbers and intentions into a visual ritual with lucky wallpapers made for your energy.",
-    cta: "OPEN THE STUDIO",
-    href: "/lucky-wallpaper",
-    image: `${ASSET}/hero-numerology-3.jpg`,
-    tone: "light",
-  },
 ];
 
 type NumerologyInsight = {
@@ -162,7 +152,6 @@ const guidanceCards = [
 const slidesVi: Slide[] = [
   { eyebrow: "La bàn Nhân số học cho đời sống hằng ngày", title: "Hiểu bản đồ của bạn", description: "Khám phá những con số phía sau câu chuyện của bạn, nhận ra thế mạnh tự nhiên và tìm hướng đi rõ ràng hơn.", cta: "ĐỌC BẢN ĐỒ", href: "/indicators", image: `${ASSET}/hero-numerology-1.jpg`, tone: "dark" },
   { eyebrow: "Người bạn đồng hành cho mỗi ngày", title: "Gặp gỡ năng lượng hôm nay", description: "Dùng năm, tháng và ngày cá nhân để biến sự băn khoăn thành một bước tiếp theo vững vàng.", cta: "HỎI NGAY HÔM NAY", href: "/chat", image: `${ASSET}/hero-numerology-2.jpg`, tone: "light" },
-  { eyebrow: "Tạo không gian cho sự thay đổi", title: "Biến năng lượng thành của riêng bạn", description: "Kết hợp các con số và mong muốn của bạn thành hình nền may mắn, được tạo riêng cho nguồn năng lượng ấy.", cta: "MỞ XƯỞNG HÌNH NỀN", href: "/lucky-wallpaper", image: `${ASSET}/hero-numerology-3.jpg`, tone: "light" },
 ];
 
 const numerologyInsightsVi: NumerologyInsight[] = [

@@ -16,4 +16,3 @@ export { InputDate } from "./InputDate";
 export * from "./FeedBack";
 export * from "./Donate";
 export * from "./Survey";
-export * from "./LuckyWallpaper";

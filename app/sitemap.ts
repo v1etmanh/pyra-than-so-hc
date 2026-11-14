@@ -13,7 +13,6 @@ const routes = [
   { path: '/birthday-number-calculator', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/maturity-number-calculator', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/chat', changeFrequency: 'daily', priority: 0.8 },
-  { path: '/lucky-wallpaper', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/assessment', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/pricing', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },

@@ -10,7 +10,6 @@ export type PublicPagePath =
   | '/chat'
   | '/love-compatibility'
   | '/indicators'
-  | '/lucky-wallpaper'
   | '/assessment'
   | '/pricing'
   | '/privacy-policy'
@@ -46,10 +45,6 @@ const pageMetadata: Record<SupportedLocale, Record<PublicPagePath, PageCopy>> = 
     '/indicators': {
       title: 'Công cụ tính Thần số học miễn phí: Bản đồ 24 chỉ số | NUMELYRA',
       description: 'Khám phá trọn vẹn 24 chỉ số Thần số học Pythagoras từ ngày sinh và họ tên đầy đủ của bạn.',
-    },
-    '/lucky-wallpaper': {
-      title: 'Hình nền may mắn cá nhân hóa | NUMELYRA',
-      description: 'Tạo hình nền may mắn dựa trên bản đồ Nhân Số Học và mong muốn của bạn.',
     },
     '/assessment': {
       title: 'Bản đồ tính cách cá nhân | NUMELYRA',
@@ -124,10 +119,6 @@ const pageMetadata: Record<SupportedLocale, Record<PublicPagePath, PageCopy>> = 
     '/indicators': {
       title: 'Free Numerology Calculator: Your Full 24-Indicator Chart | NUMELYRA',
       description: 'Explore all 24 classical Pythagorean numerology indicators calculated from your birth date and full name.',
-    },
-    '/lucky-wallpaper': {
-      title: 'Personalized Lucky Wallpaper | NUMELYRA',
-      description: 'Create a lucky wallpaper inspired by your numerology map and personal intention.',
     },
     '/assessment': {
       title: 'Personalized Personality Map | NUMELYRA',
