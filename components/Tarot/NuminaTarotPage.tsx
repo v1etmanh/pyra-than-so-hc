@@ -3,22 +3,16 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import ReactMarkdown from 'react-markdown';
 import PyraHeader from '@/components/sites/chani-com-6d20749d/shared/PyraHeader';
 import { useProfiles } from '@/hooks/useProfiles';
 import { useProcessNumerology } from '@/hooks/useProcessNumerology';
 import { useTarotReading } from '@/hooks/use-tarot-reading';
 import { calculateLifePath } from '@/lib/numerology/calculator-engine';
 import type { ProfileContext } from '@/lib/ai/types';
-import {
-  getTarotCardRevealKey,
-  getTarotRevealProgress,
-  normalizeTarotMarkdown,
-} from '@/lib/tarot/presentation';
+import { getTarotCardRevealKey, getTarotRevealProgress } from '@/lib/tarot/presentation';
 import { tarotSpreads } from '@/lib/tarot/spreads';
 import type { DrawnTarotCard, TarotLocale } from '@/lib/tarot/types';
 import { TarotCardView } from './TarotCard';
-import { useBilling } from '@/hooks/useBilling';
 
 const quickPrompts = {
   vi: [
@@ -100,12 +94,10 @@ export function NuminaTarotPage() {
   const locale = (useLocale() === 'en' ? 'en' : 'vi') as TarotLocale;
   const isVietnamese = locale === 'vi';
   const tarot = useTarotReading(locale);
-  const { isPro, openUpgradeModal } = useBilling();
   const { profiles, isLoaded, saveProfile } = useProfiles();
   const [selectedProfileId, setSelectedProfileId] = useState<string>('');
   const [selectedSpreadId, setSelectedSpreadId] = useState('three-card');
   const [question, setQuestion] = useState('');
-  const [followUp, setFollowUp] = useState('');
   const [showProfileRequiredModal, setShowProfileRequiredModal] = useState(false);
   const [showAddProfileModal, setShowAddProfileModal] = useState(false);
   const [inputProfileName, setInputProfileName] = useState('');
@@ -115,7 +107,6 @@ export function NuminaTarotPage() {
   const readingEndRef = useRef<HTMLDivElement>(null);
   const interpretationRef = useRef<HTMLElement>(null);
   const pendingMainRevealScrollRef = useRef<string | null>(null);
-  const pendingFollowUpRevealScrollRef = useRef<{ sessionId: string; followUpId: string } | null>(null);
 
   const previewLifePath = useMemo(() => {
     if (!inputProfileBirthDate) return null;
@@ -210,7 +201,7 @@ export function NuminaTarotPage() {
   useEffect(() => {
     const pendingSessionId = pendingMainRevealScrollRef.current;
     if (!current || pendingSessionId !== current.id) return;
-    if (!mainRevealProgress.complete || !current.interpretation) return;
+    if (!mainRevealProgress.complete) return;
 
     pendingMainRevealScrollRef.current = null;
     window.requestAnimationFrame(() => {
@@ -219,29 +210,8 @@ export function NuminaTarotPage() {
   }, [current, mainRevealProgress.complete]);
 
   useEffect(() => {
-    const pending = pendingFollowUpRevealScrollRef.current;
-    if (!current || !pending || pending.sessionId !== current.id) return;
-    const followUp = current.followUps.find((item) => item.id === pending.followUpId);
-    if (!followUp || !followUp.interpretation) return;
-    const progress = getTarotRevealProgress(
-      followUp.additionalCards,
-      followUp.revealedAdditionalCardKeys
-    );
-    if (!progress.complete) return;
-
-    pendingFollowUpRevealScrollRef.current = null;
-    window.requestAnimationFrame(() => {
-      document.getElementById(`tarot-follow-up-reading-${followUp.id}`)
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  }, [current]);
-
-  useEffect(() => {
     if (pendingMainRevealScrollRef.current && pendingMainRevealScrollRef.current !== current?.id) {
       pendingMainRevealScrollRef.current = null;
-    }
-    if (pendingFollowUpRevealScrollRef.current?.sessionId !== current?.id) {
-      pendingFollowUpRevealScrollRef.current = null;
     }
   }, [current?.id]);
 
@@ -270,70 +240,28 @@ export function NuminaTarotPage() {
     tarot.revealCard(card);
   };
 
-  const revealFollowUpCard = (
-    followUpId: string,
-    card: DrawnTarotCard
-  ) => {
-    if (!current) return;
-    const followUp = current.followUps.find((item) => item.id === followUpId);
-    if (!followUp) return;
-    const key = getTarotCardRevealKey(card);
-    if ((followUp.revealedAdditionalCardKeys ?? []).includes(key)) return;
-    const progress = getTarotRevealProgress(
-      followUp.additionalCards,
-      followUp.revealedAdditionalCardKeys
-    );
-    if (progress.revealed + 1 >= progress.total) {
-      pendingFollowUpRevealScrollRef.current = { sessionId: current.id, followUpId };
-    }
-    tarot.revealFollowUpCard(followUpId, card);
-  };
-
-  const submitInitial = async (event: FormEvent<HTMLFormElement>) => {
+  const submitInitial = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (uniqueProfiles.length === 0) {
       handleOpenAddProfile();
       return;
     }
     const value = question.trim();
-    if (value.length < 3 || tarot.isRunning) return;
+    if (tarot.isRunning) return;
     setQuestion('');
-    await tarot.startReading(value, selectedSpreadId, profileContext);
+    pendingMainRevealScrollRef.current = null;
+    tarot.startReading(value, selectedSpreadId);
     window.setTimeout(() => readingEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }), 250);
-  };
-
-  const submitFollowUp = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (uniqueProfiles.length === 0) {
-      handleOpenAddProfile();
-      return;
-    }
-    const value = followUp.trim();
-    if (value.length < 3 || tarot.isRunning) return;
-    setFollowUp('');
-    await tarot.askFollowUp(value);
   };
 
   const statusLabel = (() => {
     if (current?.drawnCards.length && !mainRevealProgress.complete) {
-      if (tarot.phase === 'ready' && current.interpretation) {
-        return isVietnamese
-          ? `Lời giải đã sẵn sàng · Lật ${mainRevealProgress.remaining} lá còn lại`
-          : `Your reading is ready · Reveal ${mainRevealProgress.remaining} remaining ${mainRevealProgress.remaining === 1 ? 'card' : 'cards'}`;
-      }
       return isVietnamese
-        ? `Chạm vào từng lá để lật · Đã lật ${mainRevealProgress.revealed}/${mainRevealProgress.total} · NUMELYRA đang luận giải…`
-        : `Tap each card to reveal · ${mainRevealProgress.revealed}/${mainRevealProgress.total} revealed · NUMELYRA is interpreting…`;
-    }
-    if (current?.drawnCards.length && mainRevealProgress.complete && tarot.isRunning && !current.interpretation) {
-      return isVietnamese
-        ? 'Đã lật đủ bài · NUMELYRA đang hoàn thiện lời giải…'
-        : 'All cards revealed · NUMELYRA is finishing your reading…';
+        ? `Chạm vào từng lá để lật · Đã lật ${mainRevealProgress.revealed}/${mainRevealProgress.total}`
+        : `Tap each card to reveal · ${mainRevealProgress.revealed}/${mainRevealProgress.total} revealed`;
     }
     if (tarot.phase === 'drawing') return isVietnamese ? 'Đang xào và rút bài…' : 'Shuffling and drawing…';
     if (tarot.phase === 'revealing') return isVietnamese ? 'Những lá bài đang mở ra…' : 'The cards are revealing…';
-    if (tarot.phase === 'deciding') return isVietnamese ? 'Đang xem có cần rút thêm lá…' : 'Considering another draw…';
-    if (tarot.phase === 'interpreting') return isVietnamese ? 'NUMELYRA đang luận giải…' : 'NUMELYRA is interpreting…';
     return '';
   })();
 
@@ -439,7 +367,7 @@ export function NuminaTarotPage() {
             <section className="tarot-board-parchment">
               <div className="tarot-step-badge">
                 <span className="tarot-step-number">01</span>
-                <span className="tarot-step-text">{isVietnamese ? 'Đặt câu hỏi' : 'Ask a question'}</span>
+                <span className="tarot-step-text">{isVietnamese ? 'Quan điểm của bạn' : 'Your viewpoint'}</span>
               </div>
 
               <h2 className="tarot-question-headline">
@@ -447,8 +375,8 @@ export function NuminaTarotPage() {
               </h2>
               <p className="tarot-question-subtitle">
                 {isVietnamese
-                  ? 'Câu hỏi mở thường mang lại chỉ dẫn hữu ích hơn câu hỏi chỉ cần "có" hoặc "không".'
-                  : 'Open questions usually offer more useful guidance than a simple yes or no.'}
+                  ? 'Ghi lại góc nhìn của riêng bạn trước khi rút bài — ý nghĩa lá bài sẽ hiển thị bên dưới để bạn tự đối chiếu.'
+                  : 'Note your own perspective before you draw — the card meanings will appear below for you to reflect on.'}
               </p>
 
               <div className="tarot-board-divider" aria-hidden="true">
@@ -512,14 +440,18 @@ export function NuminaTarotPage() {
 
               <form onSubmit={submitInitial} className="tarot-question-form">
                 <div className="tarot-input-card">
+                  <label htmlFor="tarot-viewpoint" className="tarot-input-label">
+                    {isVietnamese ? 'Hãy tự đưa ra quan điểm của bạn' : 'State your own viewpoint'}
+                  </label>
                   <textarea
+                    id="tarot-viewpoint"
                     className="tarot-input-textarea"
                     value={question}
                     onChange={(event) => setQuestion(event.target.value)}
                     placeholder={
                       isVietnamese
-                        ? 'Ví dụ: Tôi nên nhìn nhận mối quan hệ này như thế nào?'
-                        : 'For example: How should I understand this relationship?'
+                        ? 'Hãy tự đưa ra quan điểm của bạn…'
+                        : 'State your own viewpoint…'
                     }
                     maxLength={4000}
                     rows={5}
@@ -530,7 +462,7 @@ export function NuminaTarotPage() {
                     <button
                       type="submit"
                       className="tarot-btn-draw-cards"
-                      disabled={question.trim().length < 3 || tarot.isRunning || !tarot.isHydrated}
+                      disabled={tarot.isRunning || !tarot.isHydrated}
                     >
                       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
@@ -612,7 +544,6 @@ export function NuminaTarotPage() {
                       <div className="spread-info-content">
                         <div className="spread-title-row">
                           <strong>{spread.name[locale]}</strong>
-                          {spread.id === 'celtic-cross' && <span className="tarot-pro-badge">PRO</span>}
                           <span>
                             {spread.positions.length} {isVietnamese ? 'lá' : spread.positions.length === 1 ? 'card' : 'cards'}
                           </span>
@@ -634,8 +565,8 @@ export function NuminaTarotPage() {
             <div className="numina-reading-layout">
               <section className="numina-reading-main">
                 <div className="numina-reading-question">
-                  <p>{isVietnamese ? 'CÂU HỎI CỦA BẠN' : 'YOUR QUESTION'}</p>
-                  <h2>{current.question}</h2>
+                  <p>{isVietnamese ? 'QUAN ĐIỂM CỦA BẠN' : 'YOUR VIEWPOINT'}</p>
+                  <h2>{current.question || (isVietnamese ? '—' : '—')}</h2>
                   <span>{current.spread?.name[locale] ?? selectedSpread.name[locale]}</span>
                 </div>
 
@@ -660,111 +591,44 @@ export function NuminaTarotPage() {
                 {statusLabel && (
                   <div className="numina-tarot-status" role="status" aria-live="polite">
                     <i /> {statusLabel}
-                    {tarot.isRunning && <button type="button" onClick={tarot.cancel}>{isVietnamese ? 'Dừng' : 'Stop'}</button>}
                   </div>
                 )}
 
-                {mainRevealProgress.complete && (current.interpretation || tarot.isRunning) && (
+                {mainRevealProgress.complete && (
                   <article ref={interpretationRef} className="numina-interpretation is-reveal-unlocked">
-                    <p className="numina-section-kicker">{isVietnamese ? 'LỜI GIẢI TỪ NUMELYRA' : 'NUMELYRA’S READING'}</p>
-                    {current.interpretation ? <ReactMarkdown>{normalizeTarotMarkdown(current.interpretation)}</ReactMarkdown> : <div className="tarot-text-skeleton" />}
+                    <p className="numina-section-kicker">{isVietnamese ? 'Ý NGHĨA CÁC LÁ BÀI' : 'CARD MEANINGS'}</p>
+                    {current.drawnCards.map((drawn, index) => {
+                      const orientation = drawn.isReversed ? 'reversed' : 'upright';
+                      const meaning = drawn.card.meaning[orientation][locale];
+                      const keywords = drawn.card.keywords[orientation].map((keyword) => keyword[locale]);
+                      return (
+                        <div className="numina-card-meaning" key={getTarotCardRevealKey(drawn)}>
+                          <p className="numina-card-meaning-position">
+                            {drawn.position.name[locale]}
+                            {current.drawnCards.length > 1 ? ` · ${index + 1}/${current.drawnCards.length}` : ''}
+                          </p>
+                          <h3>
+                            {drawn.card.name[locale]}
+                            <span className="numina-card-orientation">
+                              {drawn.isReversed
+                                ? (isVietnamese ? ' · Ngược' : ' · Reversed')
+                                : (isVietnamese ? ' · Thuận' : ' · Upright')}
+                            </span>
+                          </h3>
+                          <p className="numina-card-meaning-keywords">{keywords.join(' · ')}</p>
+                          <p>{meaning}</p>
+                        </div>
+                      );
+                    })}
                   </article>
                 )}
-
-                {current.followUps.map((item) => {
-                  const revealProgress = getTarotRevealProgress(
-                    item.additionalCards,
-                    item.revealedAdditionalCardKeys
-                  );
-                  const isUnlocked = item.additionalCards.length === 0
-                    ? item.decision !== 'draw'
-                    : revealProgress.complete;
-                  const followUpReadingReady = item.status === 'done' && Boolean(item.interpretation);
-
-                  return (
-                    <section className="numina-follow-up" key={item.id}>
-                      <div className="numina-follow-up-question">
-                        <span>{isVietnamese ? 'Hỏi tiếp' : 'Follow-up'}</span>
-                        <p>{item.question}</p>
-                      </div>
-                      {item.additionalCards.length > 0 && (
-                        <>
-                          <div className="numina-card-grid is-supplementary">
-                            {item.additionalCards.map((drawn, index) => {
-                              const key = getTarotCardRevealKey(drawn);
-                              return (
-                                <TarotCardView
-                                  key={key}
-                                  drawn={drawn}
-                                  index={index}
-                                  locale={locale}
-                                  compact
-                                  isRevealed={(item.revealedAdditionalCardKeys ?? []).includes(key)}
-                                  onReveal={() => revealFollowUpCard(item.id, drawn)}
-                                />
-                              );
-                            })}
-                          </div>
-                          {!isUnlocked && (
-                            <div className="numina-reveal-progress" role="status" aria-live="polite">
-                              <i />
-                              {followUpReadingReady
-                                ? (isVietnamese
-                                  ? `Lời giải đã sẵn sàng · Lật ${revealProgress.remaining} lá còn lại`
-                                  : `Your follow-up is ready · Reveal ${revealProgress.remaining} remaining ${revealProgress.remaining === 1 ? 'card' : 'cards'}`)
-                                : (isVietnamese
-                                  ? `Chạm để lật bài bổ sung · Đã lật ${revealProgress.revealed}/${revealProgress.total}`
-                                  : `Tap to reveal the clarifying cards · ${revealProgress.revealed}/${revealProgress.total} revealed`)}
-                            </div>
-                          )}
-                        </>
-                      )}
-                      {isUnlocked && item.reason && <p className="tarot-decision-note">{item.reason}</p>}
-                      {isUnlocked && (item.interpretation || item.status === 'running') && (
-                        <article
-                          id={`tarot-follow-up-reading-${item.id}`}
-                          className="numina-interpretation is-follow-up is-reveal-unlocked"
-                        >
-                          {item.interpretation ? <ReactMarkdown>{normalizeTarotMarkdown(item.interpretation)}</ReactMarkdown> : <div className="tarot-text-skeleton" />}
-                        </article>
-                      )}
-                      {item.error && <p className="numina-tarot-error">{item.error}</p>}
-                    </section>
-                  );
-                })}
 
                 {tarot.error && (
                   <div className="numina-tarot-error-box" role="alert">
                     <p className="numina-tarot-error">{tarot.error}</p>
-                    {!isPro && (
-                      <button
-                        type="button"
-                        className="tarot-error-upgrade-btn"
-                        onClick={() => openUpgradeModal({ feature: 'tarot' })}
-                      >
-                        ✦ {isVietnamese ? 'Nâng cấp NUMELYRA Pro (Không giới hạn)' : 'Upgrade to NUMELYRA Pro (Unlimited)'}
-                      </button>
-                    )}
                   </div>
                 )}
                 <div ref={readingEndRef} />
-
-                {mainRevealProgress.complete && current.interpretation && (
-                  <form className="numina-follow-up-form" onSubmit={submitFollowUp}>
-                    <label htmlFor="tarot-follow-up">{isVietnamese ? 'Bạn muốn hỏi thêm điều gì?' : 'What would you like to ask next?'}</label>
-                    <div>
-                      <input
-                        id="tarot-follow-up"
-                        value={followUp}
-                        onChange={(event) => setFollowUp(event.target.value)}
-                        placeholder={isVietnamese ? 'Hỏi tiếp về trải bài này…' : 'Ask about this reading…'}
-                        maxLength={4000}
-                        disabled={tarot.isRunning}
-                      />
-                      <button type="submit" disabled={followUp.trim().length < 3 || tarot.isRunning}>➤</button>
-                    </div>
-                  </form>
-                )}
               </section>
 
               <aside className="numina-reading-aside">
@@ -772,45 +636,8 @@ export function NuminaTarotPage() {
                 <dl>
                   <div><dt>{isVietnamese ? 'Trải bài' : 'Spread'}</dt><dd>{current.spread?.name[locale] ?? '—'}</dd></div>
                   <div><dt>{isVietnamese ? 'Số lá' : 'Cards'}</dt><dd>{current.drawnCards.length}</dd></div>
-                  <div><dt>{isVietnamese ? 'Hồ sơ' : 'Profile'}</dt><dd>{current.profile?.name ?? (isVietnamese ? 'Không dùng' : 'None')}</dd></div>
-                  <div><dt>{isVietnamese ? 'Hỏi tiếp' : 'Follow-ups'}</dt><dd>{current.followUps.length}</dd></div>
                 </dl>
 
-                {!isPro && (
-                  <div className="tarot-aside-pro-card">
-                    <div className="aside-pro-header">
-                      <span>✦ NUMELYRA PRO</span>
-                      <small>249K/30D</small>
-                    </div>
-                    <p>
-                      {isVietnamese
-                        ? '200 lượt luận giải AI mỗi kỳ, tối đa 10 câu tiếp theo trong mỗi phiên và mở khóa toàn bộ trải bài.'
-                        : '200 AI readings per billing period, up to 10 follow-ups per session, and all spreads unlocked.'}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => openUpgradeModal({ feature: 'tarot' })}
-                    >
-                      {isVietnamese ? 'Nâng cấp ngay' : 'Upgrade Now'}
-                    </button>
-                  </div>
-                )}
-
-                {mainRevealProgress.complete && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (uniqueProfiles.length === 0) {
-                        setShowProfileRequiredModal(true);
-                        return;
-                      }
-                      tarot.regenerate();
-                    }}
-                    disabled={tarot.isRunning || !current.drawnCards.length}
-                  >
-                    {isVietnamese ? 'Luận giải lại, giữ nguyên bài' : 'Regenerate with the same cards'}
-                  </button>
-                )}
                 <button type="button" onClick={tarot.newReading} disabled={tarot.isRunning}>
                   {isVietnamese ? 'Bắt đầu trải bài mới' : 'Start a new reading'}
                 </button>

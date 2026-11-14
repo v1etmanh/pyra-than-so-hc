@@ -12,11 +12,11 @@ Luồng Numerology không dùng vector retrieval. Nội dung được lấy bằ
 
 Các endpoint AI đang hoạt động:
 
-- `/api/tarot/reading`
-- `/api/numerology/lazy-indicator`
-- `/api/numerology/initial-analysis`
-- `/api/numerology/analyze-birthchart`
+- `/api/numerology/initial-analysis` *(chỉ dùng cho app di động, web không gọi)*
+- `/api/numerology/analyze-birthchart` *(chỉ dùng cho app di động, web không gọi)*
 - `/api/lucky-wallpaper/generate`
+
+Trên web, rút Tarot (`/chat`), 24 chỉ số Thần số học (`/indicators`, qua `/api/numerology/lazy-indicator`) và ghép đôi Bát Tự (`/love-compatibility`) không còn gọi AI: chỉ trả về đúng nội dung có sẵn trong Supabase `numerology_knowledge` / `knowledge/*.md`, ý nghĩa lá bài tĩnh, hoặc kết quả từ engine Bát Tự xác định (`lib/bazi-love/engine.ts`).
 
 Module dùng chung cho provider/model cascade nằm trong `lib/ai`. Các route Q&A legacy không còn được frontend sử dụng đã được loại bỏ.
 

@@ -1,10 +1,8 @@
-import type { ProfileContext, ProviderRequestConfig } from '@/lib/ai/types';
-
 export type TarotLocale = 'vi' | 'en';
 export type TarotSuit = 'wands' | 'cups' | 'swords' | 'pentacles';
 export type TarotCardType = 'major' | 'minor';
 export type TarotOrientation = 'upright' | 'reversed';
-export type TarotPhase = 'idle' | 'drawing' | 'revealing' | 'deciding' | 'interpreting' | 'ready' | 'error';
+export type TarotPhase = 'idle' | 'drawing' | 'revealing' | 'ready' | 'error';
 
 export interface LocalizedText {
   vi: string;
@@ -53,80 +51,19 @@ export interface StoredDrawnTarotCard {
   positionId: string;
 }
 
-export interface TarotFollowUp {
-  id: string;
-  question: string;
-  decision: 'direct' | 'draw' | null;
-  reason: string;
-  additionalCards: DrawnTarotCard[];
-  revealedAdditionalCardKeys: string[];
-  interpretation: string;
-  status: 'running' | 'done' | 'error';
-  error: string | null;
-  createdAt: string;
-}
-
 export interface TarotSession {
   id: string;
   title: string;
+  /** The user's own free-form viewpoint, kept for their own reference only. */
   question: string;
   spreadId: string;
   spread: TarotSpread | null;
   drawnCards: DrawnTarotCard[];
   revealedCardKeys: string[];
-  interpretation: string;
-  followUps: TarotFollowUp[];
-  profile?: ProfileContext;
   locale: TarotLocale;
   createdAt: string;
   updatedAt: string;
 }
-
-export interface TarotReadingContext {
-  originalQuestion: string;
-  spreadId: string;
-  drawnCards: StoredDrawnTarotCard[];
-  interpretation: string;
-  priorFollowUps: Array<{
-    question: string;
-    interpretation: string;
-    additionalCards: StoredDrawnTarotCard[];
-  }>;
-}
-
-export type TarotReadingRequest =
-  | {
-    mode: 'initial';
-    question: string;
-    spreadId: string;
-    language: TarotLocale;
-    profile?: ProfileContext;
-    providerConfig?: ProviderRequestConfig;
-  }
-  | {
-    mode: 'follow-up';
-    question: string;
-    language: TarotLocale;
-    reading: TarotReadingContext;
-    profile?: ProfileContext;
-    providerConfig?: ProviderRequestConfig;
-  }
-  | {
-    mode: 'regenerate';
-    language: TarotLocale;
-    reading: TarotReadingContext;
-    profile?: ProfileContext;
-    providerConfig?: ProviderRequestConfig;
-  };
-
-export type TarotSSEEvent =
-  | { type: 'status'; phase: TarotPhase; message: string }
-  | { type: 'reading'; spread: TarotSpread; cards: DrawnTarotCard[] }
-  | { type: 'follow_up_decision'; decision: 'direct' | 'draw'; drawCount: number; reason: string }
-  | { type: 'supplementary_cards'; cards: DrawnTarotCard[] }
-  | { type: 'content'; content: string }
-  | { type: 'done' }
-  | { type: 'error'; code: string; message: string };
 
 export function localize(text: LocalizedText, locale: TarotLocale): string {
   return text[locale];

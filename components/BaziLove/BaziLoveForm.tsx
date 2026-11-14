@@ -256,17 +256,17 @@ export function BaziLoveForm({ locale, onSubmit, isLoading }: BaziLoveFormProps)
         </div>
       </div>
 
-      {/* Optional Question */}
+      {/* Optional self-reflection note, kept for the user's own reference */}
       <div className={styles.questionInputBox}>
         <label className={styles.fieldLabel}>
-          {isVi ? 'Câu hỏi hoặc điều bạn băn khoăn nhất (Tùy chọn)' : 'Question or Area of Focus (Optional)'}
+          {isVi ? 'Hãy tự đưa ra quan điểm của bạn (Tùy chọn)' : 'State your own viewpoint (Optional)'}
         </label>
         <textarea
           className={styles.questionTextarea}
           placeholder={
             isVi
-              ? 'VD: Chúng tôi đang tính chuyện sống chung hoặc kết hôn, cần lưu ý điều gì nhất?'
-              : 'e.g. We are considering moving in or marriage, what dynamics should we be mindful of?'
+              ? 'Hãy tự đưa ra quan điểm của bạn…'
+              : 'State your own viewpoint…'
           }
           value={question}
           onChange={(e) => setQuestion(e.target.value)}

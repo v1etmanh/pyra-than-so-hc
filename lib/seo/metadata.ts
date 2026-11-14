@@ -36,8 +36,8 @@ const pageMetadata: Record<SupportedLocale, Record<PublicPagePath, PageCopy>> = 
       description: 'Khám phá Nhân Số Học, Tarot và những luận giải cá nhân hóa cùng NUMELYRA.',
     },
     '/chat': {
-      title: 'Tarot AI và luận giải cá nhân | NUMELYRA',
-      description: 'Trải bài Tarot AI và nhận luận giải cá nhân hóa dựa trên câu hỏi của bạn.',
+      title: 'Rút bài Tarot & ý nghĩa lá bài | NUMELYRA',
+      description: 'Trải bài Tarot và tự chiêm nghiệm ý nghĩa từng lá bài theo quan điểm của riêng bạn.',
     },
     '/love-compatibility': {
       title: 'Ghép đôi Bát Tự & Thấu cảm tình duyên | NUMELYRA',

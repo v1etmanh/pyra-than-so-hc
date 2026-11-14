@@ -1817,7 +1817,7 @@ function NumerologyProfileForm({ onSubmit }: { onSubmit: (name: string, birthDat
       </div>
     </fieldset>
     <button type="submit">{submitted ? (isVietnamese ? "24 CHỈ SỐ ĐÃ SẴN SÀNG" : "24 INDICATORS READY") : (isVietnamese ? "MỞ 24 CHỈ SỐ CỦA TÔI" : "REVEAL MY 24 INDICATORS")}</button>
-    {submitted && <p className="numerology-form-message">{isVietnamese ? "Bản đồ cá nhân đã sẵn sàng. Hãy chọn một chỉ số để nhận lời luận giải từ AI." : "Your personal map is ready. Select an indicator below for an AI interpretation."}</p>}
+    {submitted && <p className="numerology-form-message">{isVietnamese ? "Bản đồ cá nhân đã sẵn sàng. Hãy chọn một chỉ số để xem lời giải tham khảo." : "Your personal map is ready. Select an indicator below to view its reference reading."}</p>}
   </form>;
 }
 
@@ -1827,14 +1827,12 @@ export function OurTeamPage() {
   const isVietnamese = useLocale() === "vi";
   const searchParams = useSearchParams();
   const { profiles, saveProfile } = useProfiles();
-  const { isPro, openUpgradeModal } = useBilling();
 
   const [fullName, setFullName] = useState("");
   const [birthDate, setBirthDate] = useState("");
   const [selected, setSelected] = useState<{ title: string; name: string; value: string; key?: string } | null>(null);
   const [analysis, setAnalysis] = useState("");
-  const [readingSource, setReadingSource] = useState<"ai" | "local" | "knowledge-fallback">("ai");
-  const [quotaNotice, setQuotaNotice] = useState("");
+  const [readingSource, setReadingSource] = useState<"local" | "knowledge-fallback">("knowledge-fallback");
   const [isLoading, setIsLoading] = useState(false);
   const [analysisStage, setAnalysisStage] = useState<"idle" | "preparing" | "generating" | "complete" | "error">("idle");
   const [assessmentPrompt, setAssessmentPrompt] = useState<{ name: string; birthDate: string; identityKey: string } | null>(null);
@@ -1860,11 +1858,10 @@ export function OurTeamPage() {
     activeFetchAbortControllerRef.current?.abort();
     setSelected(null);
     setAnalysis("");
-    setQuotaNotice("");
     setIsLoading(false);
     setAnalysisStage("idle");
   };
-  const { profile: personalityProfile, skipAssessment } = usePersonalityProfile(
+  const { skipAssessment } = usePersonalityProfile(
     fullName && birthDate ? { name: fullName, birthDate } : undefined
   );
   const indicators = useProcessNumerology(fullName, birthDate);
@@ -2005,13 +2002,8 @@ export function OurTeamPage() {
     // If reading is already cached locally -> open modal immediately without animation
     if (cachedReading) {
       setSelected({ title, name: indicator.name, value: indicatorValue, key: indicator.key });
-      setReadingSource(cachedReading.source === "knowledge-fallback" ? "knowledge-fallback" : "local");
+      setReadingSource("knowledge-fallback");
       setAnalysis(cachedReading.analysis);
-      setQuotaNotice(cachedReading.fallbackReason === "quota"
-        ? (isVietnamese
-          ? "Bạn đã hết lượt phân tích chuyên sâu trong kỳ này. Bản kiến thức cơ bản vẫn được hiển thị cho bạn."
-          : "You have used all deep-analysis credits for this period. The reference knowledge reading is still available.")
-        : "");
       setAnalysisStage("complete");
       setIsLoading(false);
       return;
@@ -2019,8 +2011,7 @@ export function OurTeamPage() {
 
     // Reset analysis text so previous card's interpretation is never shown
     setAnalysis("");
-    setReadingSource("ai");
-    setQuotaNotice("");
+    setReadingSource("knowledge-fallback");
     setIsLoading(true);
     setAnalysisStage("preparing");
 
@@ -2057,75 +2048,29 @@ export function OurTeamPage() {
           indicatorKey: indicator.key,
           indicatorName: indicator.name,
           indicatorValue: indicator.value,
-            personalityProfile,
-            language: isVietnamese ? "Vietnamese" : "English"
+          language: isVietnamese ? "Vietnamese" : "English"
         }),
         signal: abortController.signal
       });
-      if (!response.ok || !response.body) {
-        let message = isVietnamese ? "Chưa thể đọc chỉ số này lúc này." : "Unable to read this indicator right now.";
-        try {
-          const payload = await response.clone().json();
-          if (typeof payload?.error === "string") message = payload.error;
-        } catch {
-          // Keep the localized generic message when the server did not return JSON.
-        }
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || typeof payload?.content !== "string") {
+        const message = typeof payload?.error === "string"
+          ? payload.error
+          : (isVietnamese ? "Chưa thể đọc chỉ số này lúc này." : "Unable to read this indicator right now.");
         throw new Error(message);
       }
-      const fallbackReason = response.headers.get("X-Numina-Fallback-Reason") as CachedIndicatorReading["fallbackReason"] | null;
-      if (fallbackReason === "quota") {
-        setQuotaNotice(isVietnamese
-          ? "Bạn đã hết lượt phân tích chuyên sâu trong kỳ này. Bản kiến thức cơ bản vẫn được hiển thị cho bạn."
-          : "You have used all deep-analysis credits for this period. The reference knowledge reading is still available.");
-      }
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      let text = "";
-      let fallbackUsed = false;
-      while (true) {
-        if (abortController.signal.aborted) break;
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split("\n");
-        buffer = lines.pop() || "";
-        for (const line of lines) {
-          if (!line.startsWith("data: ")) continue;
-          const payload = line.slice(6).trim();
-          if (payload === "[DONE]") continue;
-          try {
-            const event = JSON.parse(payload);
-            if (event.type === "fallback" && typeof event.content === "string") {
-              text = event.content;
-              fallbackUsed = true;
-              setReadingSource("knowledge-fallback");
-              setAnalysis(text);
-              continue;
-            }
-            if (event.content && !abortController.signal.aborted) {
-              text += event.content;
-              setAnalysis(text);
-            }
-          } catch {
-            /* wait for the next complete SSE event */
-          }
-        }
-      }
       if (abortController.signal.aborted) return;
-      if (text.trim() && !text.trimStart().startsWith("⚠️")) {
-        saveCachedIndicatorReading(
-          cacheKey,
-          text,
-          fallbackUsed ? "knowledge-fallback" : undefined,
-          fallbackUsed ? (fallbackReason || "provider") : undefined
-        );
+      const text = payload.content as string;
+      setReadingSource("knowledge-fallback");
+      setAnalysis(text);
+      if (text.trim()) {
+        saveCachedIndicatorReading(cacheKey, text, "knowledge-fallback");
       }
       setAnalysisStage("complete");
     } catch (error) {
       if (abortController.signal.aborted) return;
       setAnalysisStage("error");
-      setAnalysis(error instanceof Error ? error.message : (isVietnamese ? "Chưa thể tải lời luận giải AI." : "Unable to load the AI interpretation."));
+      setAnalysis(error instanceof Error ? error.message : (isVietnamese ? "Chưa thể tải lời giải." : "Unable to load the reading."));
     } finally {
       if (!abortController.signal.aborted) {
         setIsLoading(false);
@@ -2185,7 +2130,7 @@ export function OurTeamPage() {
                 <span className="numerology-card-back-badge">#{number}</span>
               </div>
               <div className="numerology-card-face numerology-card-front" aria-hidden={revealPhase !== "revealed"}>
-                <ChaniImage src={`/images/card/${image}`} alt={displayTitle} /><p className="numerology-card-number">{number} / 24</p><strong className={`numerology-card-value ${isNumeric ? "" : "is-text"}`} title={value}>{displayValue}</strong><h3 title={title}>{displayTitle}</h3><span>{isReading ? (isVietnamese ? "ĐANG LUẬN GIẢI…" : "READING…") : hasSavedReading ? (isVietnamese ? "XEM LỜI GIẢI ĐÃ LƯU" : "VIEW SAVED READING") : indicator ? (isVietnamese ? "NHẤN ĐỂ AI LUẬN GIẢI" : "CLICK FOR AI READING") : (isVietnamese ? "NHẬP THÔNG TIN ĐỂ MỞ" : "ENTER DETAILS TO REVEAL")}</span>
+                <ChaniImage src={`/images/card/${image}`} alt={displayTitle} /><p className="numerology-card-number">{number} / 24</p><strong className={`numerology-card-value ${isNumeric ? "" : "is-text"}`} title={value}>{displayValue}</strong><h3 title={title}>{displayTitle}</h3><span>{isReading ? (isVietnamese ? "ĐANG TRA CỨU…" : "LOOKING UP…") : hasSavedReading ? (isVietnamese ? "XEM LỜI GIẢI ĐÃ LƯU" : "VIEW SAVED READING") : indicator ? (isVietnamese ? "NHẤN ĐỂ XEM LỜI GIẢI" : "CLICK TO VIEW READING") : (isVietnamese ? "NHẬP THÔNG TIN ĐỂ MỞ" : "ENTER DETAILS TO REVEAL")}</span>
               </div>
             </div>
           </article>;
@@ -2344,33 +2289,14 @@ export function OurTeamPage() {
             <div className="indicator-ai-modal-body indicator-ai-modal-split">
             {/* Left Column: Heading, Metadata, Status, and Detailed Interpretation */}
             <div className="indicator-ai-left-col">
-              <p className="batch-kicker">NUMELYRA AI / {isVietnamese ? "CHỈ SỐ CÁ NHÂN" : "PERSONAL INDICATOR"}</p>
+              <p className="batch-kicker">NUMELYRA / {isVietnamese ? "CHỈ SỐ CÁ NHÂN" : "PERSONAL INDICATOR"}</p>
               <h2 id="indicator-ai-title">{selected.title}</h2>
               <p className="indicator-ai-value">{selected.name} · {selected.value}</p>
-              <p className={`indicator-ai-source ${readingSource !== "ai" ? "is-local" : ""}`}>
-                {readingSource === "knowledge-fallback"
-                  ? (isVietnamese ? "TỪ KHO KIẾN THỨC · LUẬN GIẢI DỰ PHÒNG" : "KNOWLEDGE LIBRARY · FALLBACK READING")
-                  : readingSource === "local"
-                    ? (isVietnamese ? "ĐÃ LƯU TRÊN THIẾT BỊ · LUẬN GIẢI NGAY" : "SAVED ON THIS DEVICE · INSTANT READING")
-                    : (isVietnamese ? "ĐƯỢC TẠO CHO BẢN ĐỒ CÁ NHÂN" : "GENERATED FOR YOUR PERSONAL MAP")}
+              <p className="indicator-ai-source is-local">
+                {readingSource === "local"
+                  ? (isVietnamese ? "ĐÃ LƯU TRÊN THIẾT BỊ · LUẬN GIẢI NGAY" : "SAVED ON THIS DEVICE · INSTANT READING")
+                  : (isVietnamese ? "TỪ KHO KIẾN THỨC NUMELYRA" : "FROM THE NUMELYRA KNOWLEDGE LIBRARY")}
               </p>
-              {quotaNotice && (
-                <div className="indicator-ai-quota-card" role="status">
-                  <div className="indicator-ai-quota-top">
-                    <span>✦ {isVietnamese ? "GIỚI HẠN GÓI MIỄN PHÍ" : "FREE PLAN LIMIT REACHED"}</span>
-                    {!isPro && (
-                      <button
-                        type="button"
-                        className="indicator-upgrade-action-btn"
-                        onClick={() => openUpgradeModal({ feature: "indicators" })}
-                      >
-                        {isVietnamese ? "NÂNG CẤP PRO ↗" : "UPGRADE PRO ↗"}
-                      </button>
-                    )}
-                  </div>
-                  <p>{quotaNotice}</p>
-                </div>
-              )}
 
               {isLoading && (
                 <div className="indicator-ai-progress" aria-live="polite">
@@ -2381,8 +2307,8 @@ export function OurTeamPage() {
                   </div>
                   <div className="indicator-ai-status">
                     <span>{analysisStage === "preparing" ? "ĐANG CHUẨN BỊ DỮ LIỆU" : "ĐÃ CHUẨN BỊ"}</span>
-                    <span>{analysisStage === "generating" ? "ĐANG LUẬN GIẢI" : analysisStage === "complete" ? "ĐÃ LUẬN GIẢI" : "CHỜ LUẬN GIẢI"}</span>
-                    <span>NUMELYRA AI</span>
+                    <span>{analysisStage === "generating" ? "ĐANG TRA CỨU" : analysisStage === "complete" ? "ĐÃ TRA CỨU" : "CHỜ TRA CỨU"}</span>
+                    <span>NUMELYRA</span>
                   </div>
                 </div>
               )}
@@ -2391,7 +2317,7 @@ export function OurTeamPage() {
                 {isLoading && !analysis ? (
                   <div className="indicator-ai-loading-text">
                     <span className="indicator-ai-spinner">✦</span>
-                    <p>NUMELYRA đang kết nối trường năng lượng và tra cứu tư liệu cho chỉ số <strong>{selected.title} {selected.value}</strong>…</p>
+                    <p>NUMELYRA đang tra cứu tư liệu cho chỉ số <strong>{selected.title} {selected.value}</strong>…</p>
                   </div>
                 ) : analysis ? (
                   <ReactMarkdown
@@ -2415,16 +2341,6 @@ export function OurTeamPage() {
                   <button type="button" className="indicator-ai-retry" onClick={() => { const index = indicators.findIndex((item) => item.name === selected.name); if (index >= 0) readIndicator(index, selected.title); }}>THỬ LẠI ↻</button>
                 )}
                 {!isLoading && <button type="button" className="indicator-ai-done" onClick={closeModal}>ĐÓNG LỜI GIẢI</button>}
-                {!isPro && (
-                  <button
-                    type="button"
-                    className="indicator-upgrade-action-btn"
-                    onClick={() => openUpgradeModal({ feature: "indicators" })}
-                    style={{ padding: "8px 16px", fontSize: "11px" }}
-                  >
-                    ✦ {isVietnamese ? "NÂNG CẤP PRO (100 LƯỢT/NGÀY)" : "UPGRADE PRO (100/DAY)"}
-                  </button>
-                )}
               </div>
             </div>
 

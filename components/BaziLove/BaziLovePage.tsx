@@ -6,7 +6,6 @@ import { useBaziLove } from '@/hooks/use-bazi-love';
 import type { BaziLoveLocale } from '@/lib/bazi-love/types';
 import { BaziLoveForm } from './BaziLoveForm';
 import { BaziLoveResultView } from './BaziLoveResultView';
-import { BaziLoveChat } from './BaziLoveChat';
 import styles from './BaziLove.module.css';
 
 export function BaziLovePage() {
@@ -17,12 +16,9 @@ export function BaziLovePage() {
     sessions,
     currentSession,
     activeSessionId,
-    statusMessage,
     error,
     isRunning,
     startReading,
-    askFollowUp,
-    regenerate,
     newReading,
     switchSession,
     deleteSession,
@@ -145,7 +141,7 @@ export function BaziLovePage() {
             }}
           >
             <span className={styles.spinner} />
-            <span>{statusMessage || (isVi ? 'Đang giải mã và phân tích Bát Tự…' : 'Processing charts…')}</span>
+            <span>{isVi ? 'Đang giải mã và phân tích Bát Tự…' : 'Processing charts…'}</span>
           </div>
         )}
 
@@ -163,24 +159,18 @@ export function BaziLovePage() {
               />
             )}
 
-            {/* When an active session exists, show Result View & Chat */}
-            {currentSession && (
+            {/* When an active session exists, show the structured Result View */}
+            {currentSession && currentSession.compatibility && (
               <>
-                {currentSession.compatibility && (
-                  <BaziLoveResultView
-                    compatibility={currentSession.compatibility}
-                    people={currentSession.people}
-                    locale={locale}
-                  />
+                {currentSession.originalQuestion && (
+                  <div className={styles.asideKicker} style={{ marginBottom: '8px' }}>
+                    {isVi ? 'QUAN ĐIỂM CỦA BẠN' : 'YOUR VIEWPOINT'}: {currentSession.originalQuestion}
+                  </div>
                 )}
-
-                <BaziLoveChat
-                  interpretation={currentSession.interpretation}
-                  messages={currentSession.messages}
+                <BaziLoveResultView
+                  compatibility={currentSession.compatibility}
+                  people={currentSession.people}
                   locale={locale}
-                  onAskFollowUp={askFollowUp}
-                  onRegenerate={regenerate}
-                  isLoading={isRunning}
                 />
               </>
             )}
@@ -208,10 +198,6 @@ export function BaziLovePage() {
                       : (isVi ? 'Đầy đủ' : 'Exact')}
                   </dd>
                 </div>
-                <div className={styles.asideMetaItem}>
-                  <dt>{isVi ? 'Hỏi tiếp' : 'Follow-ups'}</dt>
-                  <dd>{currentSession.messages.filter((m) => m.role === 'user').length}</dd>
-                </div>
               </dl>
             ) : (
               <p style={{ fontSize: '0.82rem', color: 'rgba(246, 232, 204, 0.7)', margin: '4px 0 10px' }}>
@@ -219,33 +205,9 @@ export function BaziLovePage() {
               </p>
             )}
 
-            {/* Pro Card */}
-            <div className={styles.asideProCard}>
-              <div className={styles.asideProHeader}>
-                <span className={styles.asideProBadge}>✦ NUMELYRA PRO</span>
-                <span className={styles.asideProPrice}>249K/30D</span>
-              </div>
-              <p className={styles.asideProDesc}>
-                {isVi
-                  ? 'Mở khóa phân tích đại vận sâu trong hạn mức 200 lượt AI mỗi kỳ và lời khuyên dung hòa chuyên biệt.'
-                  : 'Unlock deep luck-cycle insights within 200 AI responses per billing period and specialized harmony guidance.'}
-              </p>
-              <button type="button" className={styles.asideProBtn}>
-                {isVi ? 'NÂNG CẤP NGAY' : 'UPGRADE NOW'}
-              </button>
-            </div>
-
             {/* Actions for current session */}
             {currentSession && (
               <div className={styles.asideActions}>
-                <button
-                  type="button"
-                  className={styles.asideBtn}
-                  onClick={regenerate}
-                  disabled={isRunning}
-                >
-                  ↻ {isVi ? 'Luận giải lại, giữ nguyên lá số' : 'Re-interpret reading'}
-                </button>
                 <button
                   type="button"
                   className={styles.asideBtn}
