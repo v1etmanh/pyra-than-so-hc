@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import PyraHeader from '@/components/sites/chani-com-6d20749d/shared/PyraHeader';
@@ -26,10 +26,32 @@ interface CalculatorShellProps {
   data: CalculatorPageData;
 }
 
+const WHEEL_COORDS: Record<number, [number, number]> = {
+  1: [110, 24], 2: [165, 44], 3: [195, 95], 4: [184, 153], 5: [139, 191],
+  6: [81, 191], 7: [35, 153], 8: [25, 95], 9: [55, 44]
+};
+
+function digitalRoot(n: number): number {
+  let x = n;
+  while (x > 9) {
+    x = String(x).split('').reduce((a, d) => a + parseInt(d, 10), 0);
+  }
+  return x;
+}
+
 export default function CalculatorShell({ data }: CalculatorShellProps) {
   const locale = useLocale();
   const isVi = locale === 'vi';
   const localize = (path: string) => (isVi ? path : `/en${path}`);
+
+  const [universalDay, setUniversalDay] = useState<number | null>(null);
+  useEffect(() => {
+    const today = new Date();
+    const digits = `${today.getDate()}${today.getMonth() + 1}${today.getFullYear()}`
+      .split('')
+      .map(Number);
+    setUniversalDay(digitalRoot(digits.reduce((a, b) => a + b, 0)));
+  }, []);
 
   // Form states
   const [fullName, setFullName] = useState('');
@@ -41,6 +63,8 @@ export default function CalculatorShell({ data }: CalculatorShellProps) {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [meaning, setMeaning] = useState<NumberMeaning | null>(null);
+
+  const activeDigit = useMemo(() => (result ? digitalRoot(result.value) : null), [result]);
 
   const handleCalculate = (e: React.FormEvent) => {
     e.preventDefault();
@@ -183,22 +207,60 @@ export default function CalculatorShell({ data }: CalculatorShellProps) {
       <main className="calc-container">
         {/* Breadcrumbs */}
         <nav className="calc-breadcrumbs" aria-label="Breadcrumb">
-          <Link href={localize('/')}>{isVi ? 'Trang chủ' : 'Home'}</Link>
-          <span className="calc-breadcrumbs-sep">/</span>
-          <Link href={localize('/indicators')}>{isVi ? 'Bản đồ 24 chỉ số' : '24 Indicators'}</Link>
-          <span className="calc-breadcrumbs-sep">/</span>
-          <span aria-current="page">{isVi ? data.nameVi : data.nameEn}</span>
+          <span className="calc-breadcrumbs-main">
+            <Link href={localize('/')}>{isVi ? 'Trang chủ' : 'Home'}</Link>
+            <span className="calc-breadcrumbs-sep">/</span>
+            <Link href={localize('/indicators')}>{isVi ? 'Bản đồ 24 chỉ số' : '24 Indicators'}</Link>
+            <span className="calc-breadcrumbs-sep">/</span>
+            <span aria-current="page">{isVi ? data.nameVi : data.nameEn}</span>
+          </span>
+          {universalDay !== null && (
+            <span className="calc-day-pill">
+              {isVi ? 'Ngày vũ trụ hôm nay' : "Today's universal day"}
+              <strong>{universalDay}</strong>
+            </span>
+          )}
         </nav>
 
         {/* Hero Section */}
         <section className="calc-hero">
+          <svg className="calc-hero-wheel" viewBox="0 0 220 220" aria-hidden="true">
+            <circle className="calc-wheel-ring" cx="110" cy="110" r="86" />
+            <line
+              className="calc-wheel-spoke"
+              x1="110"
+              y1="110"
+              x2={activeDigit ? WHEEL_COORDS[activeDigit][0] : 110}
+              y2={activeDigit ? WHEEL_COORDS[activeDigit][1] : 110}
+              style={{ opacity: activeDigit ? 0.55 : 0 }}
+            />
+            {Object.entries(WHEEL_COORDS).map(([digit, [cx, cy]]) => (
+              <g
+                key={digit}
+                className={`calc-wheel-dot${activeDigit === Number(digit) ? ' is-active' : ''}`}
+                transform={`translate(${cx},${cy})`}
+              >
+                <circle r="12" />
+                <text y="0.5">{digit}</text>
+              </g>
+            ))}
+            <circle className="calc-wheel-center-ring" cx="110" cy="110" r="34" />
+            {result ? (
+              <text className="calc-wheel-center-num" x="110" y="111">{result.value}</text>
+            ) : (
+              <text className="calc-wheel-center-glyph" x="110" y="112">✦</text>
+            )}
+          </svg>
           <span className="calc-kicker">{isVi ? data.kickerVi : data.kickerEn}</span>
           <h1 className="calc-title">{isVi ? data.h1Vi : data.h1En}</h1>
           <p className="calc-intro">{isVi ? data.introVi : data.introEn}</p>
         </section>
 
-        {/* Interactive Form Card */}
-        <section className="calc-form-card" aria-label="Calculator Input Form">
+        {/* Calculator: input panel + living result panel */}
+        <section className="calc-split" aria-label="Calculator Input Form">
+          <div className="calc-panel calc-input-panel">
+          <div className="calc-panel-eyebrow">{isVi ? 'Nhập thông tin' : 'Enter your details'}</div>
+          <div className="calc-panel-heading">{isVi ? 'Dữ liệu cần thiết' : 'Required details'}</div>
           <form onSubmit={handleCalculate}>
             <div className="calc-form-grid">
               {/* Full Name Input */}
@@ -315,8 +377,20 @@ export default function CalculatorShell({ data }: CalculatorShellProps) {
               </div>
             </div>
           </form>
+          </div>
 
           {/* Result Section */}
+          <div className="calc-panel calc-result-panel">
+          {!result && (
+            <div className="calc-empty-state">
+              <span className="calc-empty-glyph" aria-hidden="true">✦</span>
+              <p>
+                {isVi
+                  ? 'Điền thông tin bên trái và nhấn "Tính ngay kết quả" để xem phân tích chi tiết.'
+                  : 'Fill in your details on the left and press "Calculate now" to see your detailed reading.'}
+              </p>
+            </div>
+          )}
           {result && (
             <div id="calc-results" className="calc-result-wrapper">
               <div className="calc-result-header">
@@ -411,15 +485,19 @@ export default function CalculatorShell({ data }: CalculatorShellProps) {
               </div>
             </div>
           )}
+          </div>
         </section>
 
         {/* How to Calculate Manually Section */}
         <section className="calc-content-section">
-          <h2 className="calc-section-title">
-            {isVi
-              ? `Cách tính ${data.nameVi} theo chuẩn Pythagoras`
-              : `How to Calculate Your ${data.nameEn} Manually`}
-          </h2>
+          <div className="calc-section-head">
+            <span className="calc-section-index">01</span>
+            <h2 className="calc-section-title">
+              {isVi
+                ? `Cách tính ${data.nameVi} theo chuẩn Pythagoras`
+                : `How to Calculate Your ${data.nameEn} Manually`}
+            </h2>
+          </div>
           <div className="calc-prose">
             <p>
               <strong>{isVi ? 'Công thức tổng quát:' : 'Core Formula:'}</strong>{' '}
@@ -437,32 +515,25 @@ export default function CalculatorShell({ data }: CalculatorShellProps) {
                 <p>
                   <strong>{isVi ? 'Bảng quy đổi chữ số Pythagoras chuẩn quốc tế:' : 'Pythagorean Alphabet-to-Number Conversion Chart:'}</strong>
                 </p>
-                <table className="calc-pythagorean-table" aria-label="Pythagorean conversion table">
-                  <thead>
-                    <tr>
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
-                        <th key={n}>{n}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>A, J, S</td>
-                      <td>B, K, T</td>
-                      <td>C, L, U</td>
-                      <td>D, M, V</td>
-                      <td>E, N, W</td>
-                      <td>F, O, X</td>
-                      <td>G, P, Y*</td>
-                      <td>H, Q, Z</td>
-                      <td>I, R</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <p style={{ fontSize: '13.5px', color: '#78716c', fontStyle: 'italic' }}>
+                <div className="calc-tile-mosaic" role="table" aria-label="Pythagorean conversion table">
+                  {[
+                    ['A', 'J', 'S'], ['B', 'K', 'T'], ['C', 'L', 'U'], ['D', 'M', 'V'], ['E', 'N', 'W'],
+                    ['F', 'O', 'X'], ['G', 'P', 'Y'], ['H', 'Q', 'Z'], ['I', 'R']
+                  ].map((letters, idx) => (
+                    <div className="calc-tile-group" key={idx}>
+                      <div className="calc-tile-group-num">{idx + 1}</div>
+                      <div className="calc-tile-row">
+                        {letters.map((letter) => (
+                          <span key={letter} className={`calc-tile${letter === 'Y' ? ' is-y' : ''}`}>{letter}</span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="calc-table-footnote">
                   {isVi
-                    ? '* Quy tắc chữ Y: Y được tính là nguyên âm khi trong từ không có nguyên âm nào khác (A, E, I, O, U). Ngược lại, Y được tính là phụ âm.'
-                    : '* The Y Rule: Y functions as a vowel when a word contains no other vowels (A, E, I, O, U). Otherwise, it acts as a consonant.'}
+                    ? 'Viền nét đứt trên chữ Y: Y được tính là nguyên âm khi trong từ không có nguyên âm nào khác (A, E, I, O, U). Ngược lại, Y được tính là phụ âm.'
+                    : 'The dashed tile marks Y: Y functions as a vowel when a word contains no other vowels (A, E, I, O, U). Otherwise, it acts as a consonant.'}
                 </p>
               </>
             )}
@@ -471,14 +542,17 @@ export default function CalculatorShell({ data }: CalculatorShellProps) {
 
         {/* Meaning of Numbers Section */}
         <section className="calc-content-section">
-          <h2 className="calc-section-title">
-            {isVi
-              ? `Ý nghĩa các con số trong ${data.nameVi}`
-              : `Meaning of Numbers in Your ${data.nameEn}`}
-          </h2>
+          <div className="calc-section-head">
+            <span className="calc-section-index">02</span>
+            <h2 className="calc-section-title">
+              {isVi
+                ? `Ý nghĩa các con số trong ${data.nameVi}`
+                : `Meaning of Numbers in Your ${data.nameEn}`}
+            </h2>
+          </div>
           <div className="calc-meanings-grid">
             {Object.entries(data.meanings).map(([key, item]) => (
-              <div key={key} className="calc-meaning-card">
+              <div key={key} className="calc-meaning-card" data-num={key}>
                 <div className="calc-card-num-header">
                   <div className="calc-small-badge">{key}</div>
                   <h4>{isVi ? item.titleVi : item.titleEn}</h4>
@@ -493,9 +567,12 @@ export default function CalculatorShell({ data }: CalculatorShellProps) {
 
         {/* FAQs Accordion Section */}
         <section className="calc-content-section">
-          <h2 className="calc-section-title">
-            {isVi ? 'Câu hỏi thường gặp (FAQ)' : 'Frequently Asked Questions'}
-          </h2>
+          <div className="calc-section-head">
+            <span className="calc-section-index">03</span>
+            <h2 className="calc-section-title">
+              {isVi ? 'Câu hỏi thường gặp (FAQ)' : 'Frequently Asked Questions'}
+            </h2>
+          </div>
           <div className="calc-faq-list">
             {data.faqs.map((faq, idx) => (
               <details key={idx} className="calc-faq-item">
@@ -512,9 +589,12 @@ export default function CalculatorShell({ data }: CalculatorShellProps) {
 
         {/* Related Calculators Section */}
         <section className="calc-content-section">
-          <h2 className="calc-section-title">
-            {isVi ? 'Các công cụ tính Thần số học liên quan' : 'Related Numerology Calculators'}
-          </h2>
+          <div className="calc-section-head">
+            <span className="calc-section-index">04</span>
+            <h2 className="calc-section-title">
+              {isVi ? 'Các công cụ tính Thần số học liên quan' : 'Related Numerology Calculators'}
+            </h2>
+          </div>
           <div className="calc-related-grid">
             {data.relatedSlugs.map((rel) => (
               <Link
