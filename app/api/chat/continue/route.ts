@@ -166,10 +166,18 @@ export async function POST(request: NextRequest) {
   const sessionId = typeof body.sessionId === 'string' ? body.sessionId.trim() : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   const locale = body.locale === 'en' ? 'en' : 'vi';
+  // Legacy native Android builds (already on the Play Store) send
+  // { sessionId, message, locale, requestId } without turnIndex/userMessageId.
+  // They are served by deriving the turn from the stored session; the atomic
+  // question_count reservation below still prevents double-advancing.
+  const isLegacyClient = body.turnIndex === undefined || body.turnIndex === null;
   const requestedTurn = typeof body.turnIndex === 'number' ? body.turnIndex : Number.NaN;
+  const legacyRequestId = typeof body.requestId === 'string' && UUID_PATTERN.test(body.requestId)
+    ? body.requestId
+    : undefined;
   const userMessageId = typeof body.userMessageId === 'string' && UUID_PATTERN.test(body.userMessageId)
     ? body.userMessageId
-    : randomUUID();
+    : legacyRequestId ?? randomUUID();
   const assistantMessageId = typeof body.assistantMessageId === 'string' && UUID_PATTERN.test(body.assistantMessageId)
     ? body.assistantMessageId
     : randomUUID();
@@ -186,7 +194,7 @@ export async function POST(request: NextRequest) {
       { done: true, accepted: false, turnIndex: 0, remaining: MAX_FOLLOW_UP_QUESTIONS, sessionCompleted: false },
     ], 400);
   }
-  if (!Number.isInteger(requestedTurn) || requestedTurn < 1) {
+  if (!isLegacyClient && (!Number.isInteger(requestedTurn) || requestedTurn < 1)) {
     return sseResponse(request, [
       { error: 'turnIndex must be a positive integer.' },
       { done: true, accepted: false, turnIndex: 0, remaining: MAX_FOLLOW_UP_QUESTIONS, sessionCompleted: false },
@@ -232,7 +240,7 @@ export async function POST(request: NextRequest) {
   }
 
   const expectedTurn = currentCount + 1;
-  if (requestedTurn !== expectedTurn) {
+  if (!isLegacyClient && requestedTurn !== expectedTurn) {
     return sseResponse(request, [
       { error: `turnIndex conflict. Expected ${expectedTurn}.`, code: 'SESSION_TURN_CONFLICT' },
       {
@@ -420,7 +428,9 @@ export async function POST(request: NextRequest) {
       await rollback();
       return false;
     }
-    const { error } = await supabase.from('chat_messages').upsert({
+    // Legacy Android builds store the reply under their own local id and
+    // upsert it via Supabase sync; persisting it here too would duplicate it.
+    const { error } = isLegacyClient ? { error: null } : await supabase.from('chat_messages').upsert({
       id: assistantMessageId,
       session_id: sessionId,
       turn_index: expectedTurn,
