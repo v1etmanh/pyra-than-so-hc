@@ -22,6 +22,7 @@ const nav = [
   ["indicators", "/indicators"],
   ["chat", "/chat"],
   ["love", "/love-compatibility"],
+  ["app", "/app"],
   ["account", "/account"],
 ] as const;
 
@@ -32,6 +33,7 @@ function getActivePath(pathname: string) {
   if (normalizedPath === "/chat") return "/chat";
   if (normalizedPath === "/love-compatibility") return "/love-compatibility";
   if (normalizedPath === "/indicators") return "/indicators";
+  if (normalizedPath === "/app") return "/app";
   return "";
 }
 

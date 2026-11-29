@@ -12,6 +12,7 @@ export type PublicPagePath =
   | '/indicators'
   | '/assessment'
   | '/pricing'
+  | '/app'
   | '/privacy-policy'
   | '/terms-of-service'
   | '/privacy'
@@ -53,6 +54,10 @@ const pageMetadata: Record<SupportedLocale, Record<PublicPagePath, PageCopy>> = 
     '/pricing': {
       title: 'Bảng giá NUMELYRA Pro',
       description: 'Xem quyền lợi và lựa chọn gói NUMELYRA Pro phù hợp với bạn.',
+    },
+    '/app': {
+      title: 'Tải ứng dụng NUMELYRA trên Google Play',
+      description: 'Thần số học, Tarot, chiêm tinh và lịch âm dương cá nhân hóa mỗi ngày — tải app NUMELYRA miễn phí trên Google Play.',
     },
     '/privacy-policy': {
       title: 'Chính sách quyền riêng tư | NUMELYRA',
@@ -127,6 +132,10 @@ const pageMetadata: Record<SupportedLocale, Record<PublicPagePath, PageCopy>> = 
     '/pricing': {
       title: 'NUMELYRA Pro Pricing',
       description: 'Compare NUMELYRA Pro benefits and choose the plan that fits your journey.',
+    },
+    '/app': {
+      title: 'Get the NUMELYRA App on Google Play',
+      description: 'Numerology, Tarot, astrology, and a personalized lunar calendar every day — download the free NUMELYRA app on Google Play.',
     },
     '/privacy-policy': {
       title: 'Privacy Policy | NUMELYRA',
