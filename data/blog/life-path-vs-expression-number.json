@@ -1,0 +1,67 @@
+{
+  "slug": "life-path-vs-expression-number",
+  "keyword": "difference between life path number and expression number",
+  "locale": "en",
+  "category": "core_numbers",
+  "categoryLabel": "Core Name & Birth Numbers",
+  "entity": "life-path-vs-expression",
+  "pillarPath": "/expression-number-calculator",
+  "secondaryPillarPath": "/life-path-number-calculator",
+  "calculatorWidget": "expression",
+  "title": "Life Path vs. Expression Number: How Each One Is Calculated",
+  "metaDescription": "Learn how a birth date produces a Life Path number and how the letters in a full birth name produce an Expression number, with two worked examples.",
+  "excerpt": "Work through one birth date and one name to see what these two Pythagorean numerology numbers describe.",
+  "quickAnswer": "In Pythagorean numerology, your Life Path number comes from your birth date and is used to reflect on recurring experiences. Your Expression number comes from the letters in your full birth name and is used to reflect on how you apply your skills.",
+  "keyTakeaways": [
+    "For Life Path, reduce each part of the birth date before adding the parts together.",
+    "For Expression, add the value of every letter, including letters in middle names."
+  ],
+  "sections": [
+    {
+      "id": "what-each-number-describes",
+      "heading": "What each number describes",
+      "html": "<p>A Life Path reading starts with a calendar date. Numerology traditions associate the result with themes you might recognize across different periods of your life. You can use those themes as prompts: What kinds of challenges keep turning up? What do you do when plans change?</p><p>An Expression reading starts with your full birth name. It is sometimes called the Destiny number. Its interpretations are often worded in terms of skills, habits, and ways of contributing. If an interpretation mentions communication, for example, think of specific situations where you taught, explained, or listened well. Looking for examples can make a broad interpretation more concrete.</p><p>These are symbolic associations. There is no reason to change a career plan or draw a conclusion about a relationship because of a name or date calculation.</p>"
+    },
+    {
+      "id": "work-out-the-life-path-from-a-date",
+      "heading": "Work out the Life Path from a date",
+      "html": "<p>Use March 24, 1994 as an example. The month is 3. Reduce the day separately: 2 + 4 = 6. The digits of the year add to 23, which reduces to 5. The next step is to add those three results: 3 + 6 + 5 = 14. Add the digits of 14 to get a Life Path number of 5.</p><table><thead><tr><th>Date component</th><th>Calculation</th><th>Value</th></tr></thead><tbody><tr><td>March</td><td>Month 3</td><td>3</td></tr><tr><td>24</td><td>2 + 4</td><td>6</td></tr><tr><td>1994</td><td>1 + 9 + 9 + 4 = 23, then 2 + 3</td><td>5</td></tr></tbody></table><p>The <a href=\"/en/life-path-number-calculator\">Life Path calculator</a> reduces the month, day, and year independently and keeps 11, 22, or 33 when one appears in the final reduction. If two sites show different results for the same birth date, compare their intermediate steps. Some methods keep master numbers earlier, which can change the result.</p>"
+    },
+    {
+      "id": "work-out-the-expression-number-from-a-name",
+      "heading": "Work out the Expression number from a name",
+      "html": "<p>The Pythagorean letter table numbers A through I from 1 to 9, then repeats the same sequence for J through R and continues for S through Z. Begin with the spelling you want to use and write the value below each letter. Spaces contribute nothing. Include a middle name if it was part of the full name at birth.</p><p>For the example name Mia Chen, M = 4, I = 9, and A = 1, giving 14. C = 3, H = 8, E = 5, and N = 5, giving 21. Add the unreduced subtotals to get 35. Then 3 + 5 = 8. Keeping the subtotals on paper makes it easier to catch a missed letter.</p><p>The <a href=\"/en/expression-number-calculator\">Expression number calculator</a> shows the breakdown for each name part. If you have different transliterations of the same name, start with the spelling you intend to use and record it with the result. A spelling change can alter the letter total.</p>"
+    },
+    {
+      "id": "use-both-readings-as-prompts-for-reflection",
+      "heading": "Use both readings as prompts for reflection",
+      "html": "<p>The sample birth date and name produce 5 and 8. In a typical numerology reading, 5 is associated with variety and experimentation. The number 8 is often associated with organization and managing resources. Together they suggest a question for reflection: Where would more room to experiment help, and what structure would make those experiments manageable?</p><p>Try writing down a real example from the past week. If you enjoyed testing several ideas at work but struggled to decide when to stop, you might write a small plan for your next experiment. Set a decision date and pick the evidence you will use. The value comes from making a concrete observation and choosing an action you can revisit.</p><p>If your two numbers happen to match, ask the two questions separately. The calculation based on your date and the calculation based on your name still reflect different inputs. The same symbolic theme can give you different prompts depending on which question you start with.</p>"
+    }
+  ],
+  "renderedHtml": "<section id=\"what-each-number-describes\" class=\"blog-article-section\"><h2>What each number describes</h2><p>A Life Path reading starts with a calendar date. Numerology traditions associate the result with themes you might recognize across different periods of your life. You can use those themes as prompts: What kinds of challenges keep turning up? What do you do when plans change?</p><p>An Expression reading starts with your full birth name. It is sometimes called the Destiny number. Its interpretations are often worded in terms of skills, habits, and ways of contributing. If an interpretation mentions communication, for example, think of specific situations where you taught, explained, or listened well. Looking for examples can make a broad interpretation more concrete.</p><p>These are symbolic associations. There is no reason to change a career plan or draw a conclusion about a relationship because of a name or date calculation.</p></section>\n<section id=\"work-out-the-life-path-from-a-date\" class=\"blog-article-section\"><h2>Work out the Life Path from a date</h2><p>Use March 24, 1994 as an example. The month is 3. Reduce the day separately: 2 + 4 = 6. The digits of the year add to 23, which reduces to 5. The next step is to add those three results: 3 + 6 + 5 = 14. Add the digits of 14 to get a Life Path number of 5.</p><table><thead><tr><th>Date component</th><th>Calculation</th><th>Value</th></tr></thead><tbody><tr><td>March</td><td>Month 3</td><td>3</td></tr><tr><td>24</td><td>2 + 4</td><td>6</td></tr><tr><td>1994</td><td>1 + 9 + 9 + 4 = 23, then 2 + 3</td><td>5</td></tr></tbody></table><p>The <a href=\"/en/life-path-number-calculator\">Life Path calculator</a> reduces the month, day, and year independently and keeps 11, 22, or 33 when one appears in the final reduction. If two sites show different results for the same birth date, compare their intermediate steps. Some methods keep master numbers earlier, which can change the result.</p></section>\n<section id=\"work-out-the-expression-number-from-a-name\" class=\"blog-article-section\"><h2>Work out the Expression number from a name</h2><p>The Pythagorean letter table numbers A through I from 1 to 9, then repeats the same sequence for J through R and continues for S through Z. Begin with the spelling you want to use and write the value below each letter. Spaces contribute nothing. Include a middle name if it was part of the full name at birth.</p><p>For the example name Mia Chen, M = 4, I = 9, and A = 1, giving 14. C = 3, H = 8, E = 5, and N = 5, giving 21. Add the unreduced subtotals to get 35. Then 3 + 5 = 8. Keeping the subtotals on paper makes it easier to catch a missed letter.</p><p>The <a href=\"/en/expression-number-calculator\">Expression number calculator</a> shows the breakdown for each name part. If you have different transliterations of the same name, start with the spelling you intend to use and record it with the result. A spelling change can alter the letter total.</p></section>\n<section id=\"use-both-readings-as-prompts-for-reflection\" class=\"blog-article-section\"><h2>Use both readings as prompts for reflection</h2><p>The sample birth date and name produce 5 and 8. In a typical numerology reading, 5 is associated with variety and experimentation. The number 8 is often associated with organization and managing resources. Together they suggest a question for reflection: Where would more room to experiment help, and what structure would make those experiments manageable?</p><p>Try writing down a real example from the past week. If you enjoyed testing several ideas at work but struggled to decide when to stop, you might write a small plan for your next experiment. Set a decision date and pick the evidence you will use. The value comes from making a concrete observation and choosing an action you can revisit.</p><p>If your two numbers happen to match, ask the two questions separately. The calculation based on your date and the calculation based on your name still reflect different inputs. The same symbolic theme can give you different prompts depending on which question you start with.</p></section>",
+  "faqs": [
+    {
+      "question": "Can Life Path and Expression numbers match?",
+      "answer": "Yes. A birth date and a full name can reduce to the same number independently. The matching result still comes from two separate calculations."
+    },
+    {
+      "question": "Does a new surname change my Expression number?",
+      "answer": "The usual birth-name calculation stays the same. You can calculate a separate value for a name you use now if you want to compare the spellings."
+    },
+    {
+      "question": "Is Expression the same as Soul Urge?",
+      "answer": "Expression uses all the letters in the selected full name. The Soul Urge method uses vowels, so it can produce a different result from the same spelling."
+    }
+  ],
+  "cta": {
+    "heading": "Find your Expression number",
+    "body": "Enter a full birth name to try the letter calculation.",
+    "buttonText": "See the full Expression calculation",
+    "href": "/en/expression-number-calculator"
+  },
+  "wordCount": 798,
+  "readingTimeMinutes": 4,
+  "publishedAt": "2026-12-10T00:00:00.000Z",
+  "updatedAt": "2026-12-10T00:00:00.000Z",
+  "source": "editorial"
+}

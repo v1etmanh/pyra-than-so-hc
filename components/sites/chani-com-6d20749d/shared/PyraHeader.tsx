@@ -23,6 +23,7 @@ const nav = [
   ["chat", "/chat"],
   ["love", "/love-compatibility"],
   ["app", "/app"],
+  ["blog", "/blog"],
   ["account", "/account"],
 ] as const;
 
@@ -34,11 +35,12 @@ function getActivePath(pathname: string) {
   if (normalizedPath === "/love-compatibility") return "/love-compatibility";
   if (normalizedPath === "/indicators") return "/indicators";
   if (normalizedPath === "/app") return "/app";
+  if (/^\/blog(?:\/|$)/.test(normalizedPath)) return "/blog";
   return "";
 }
 
 function withLocale(path: string, locale: string) {
-  return locale === "vi" && path === "/" ? "/" : `/${locale}${path === "/" ? "" : path}`;
+  return locale === "vi" && (path === "/" || path === "/blog") ? path : `/${locale}${path === "/" ? "" : path}`;
 }
 
 export default function PyraHeader() {

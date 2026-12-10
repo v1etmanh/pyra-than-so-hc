@@ -1,5 +1,7 @@
 'use client';
 
+import { BlogLinks } from '@/components/blog/BlogLinks';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
@@ -615,6 +617,7 @@ export default function CalculatorShell({ data }: CalculatorShellProps) {
             ))}
           </div>
         </section>
+        <BlogLinks locale={locale} pillar={'/' + data.slug} />
       </main>
 
       <InnerFooter />

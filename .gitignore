@@ -89,3 +89,6 @@ Desktop.ini
 
 # Separate local mobile application workspace
 /mobile_app/
+
+# Local Google Search Console service account
+/numelyra-513003-*.json

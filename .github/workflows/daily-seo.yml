@@ -1,0 +1,67 @@
+name: Daily SEO
+
+on:
+  schedule:
+    - cron: '17 13 * * *'
+    - cron: '23 23 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate generation without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-seo
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+      GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+      GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+      SEO_MAX_POSTS_PER_DAY: ${{ vars.SEO_MAX_POSTS_PER_DAY }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sync opportunities and generate an article
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$DRY_RUN" == "true" ]]; then
+            node scripts/sync-gsc-keywords.mjs --dry-run
+            node scripts/generate-daily-post.mjs --dry-run
+          elif [[ -n "$DEEPSEEK_API_KEY" ]]; then
+            node scripts/sync-gsc-keywords.mjs
+            node scripts/generate-daily-post.mjs
+            node scripts/rebuild-blog-links.mjs
+          else
+            echo "::error::Set the DEEPSEEK_API_KEY Actions secret to publish."
+            exit 1
+          fi
+      - name: Publish SEO content
+        if: inputs.dry_run != true
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- data/seo-queue.json data/blog-posts.json
+          if [[ -d data/blog ]]; then git add -- data/blog; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish Numelyra SEO content'
+          git push origin "HEAD:${GITHUB_REF}"
+

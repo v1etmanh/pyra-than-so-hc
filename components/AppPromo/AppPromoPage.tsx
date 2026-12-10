@@ -19,6 +19,11 @@ const FEATURES: Feature[] = [
     tagVi: 'WEB + APP', tagEn: 'WEB + APP', href: '/chat',
   },
   {
+    vi: { title: 'Gợi ý địa điểm', desc: 'Hỏi trợ lý về quán cà phê, điểm hẹn và nơi tham quan theo khu vực bạn muốn khám phá.' },
+    en: { title: 'Place suggestions', desc: 'Ask the assistant about cafés, date spots and places to visit in the area you want to explore.' },
+    tagVi: 'TRÊN WEB', tagEn: 'ON THE WEB', href: '/chat',
+  },
+  {
     vi: { title: 'Thần số học cá nhân · 24 chỉ số', desc: 'Đường Đời, Sứ Mệnh, Linh Hồn, Nhân Cách, Ngày Sinh, Trưởng Thành, Năm Cá Nhân và toàn bộ 24 chỉ số Pythagoras từ họ tên và ngày sinh của bạn.' },
     en: { title: 'Personal numerology · 24 indicators', desc: 'Life Path, Expression, Soul Urge, Personality, Birthday, Maturity, Personal Year and the full set of 24 classical Pythagorean indicators from your name and birth date.' },
     tagVi: 'WEB + APP', tagEn: 'WEB + APP', href: '/indicators',
@@ -39,6 +44,11 @@ const FEATURES: Feature[] = [
     tagVi: 'CHỈ TRÊN APP', tagEn: 'APP ONLY',
   },
   {
+    vi: { title: 'Gợi ý mỗi ngày theo hồ sơ', desc: 'Đọc luận giải chiêm tinh hằng ngày và các gợi ý để suy ngẫm dựa trên hồ sơ cá nhân.' },
+    en: { title: 'Personalized daily insights', desc: 'Read daily astrology interpretations and reflection prompts based on your profile.' },
+    tagVi: 'CHỈ TRÊN APP', tagEn: 'APP ONLY',
+  },
+  {
     vi: { title: 'Lịch âm dương', desc: 'Tra cứu ngày âm, can chi, giờ hoàng đạo, giờ hắc đạo và thông tin văn hóa truyền thống cho từng ngày.' },
     en: { title: 'Lunar-solar calendar', desc: 'Look up the lunar date, stem-branch, auspicious and inauspicious hours, and traditional cultural notes for any day.' },
     tagVi: 'CHỈ TRÊN APP', tagEn: 'APP ONLY',
@@ -47,6 +57,11 @@ const FEATURES: Feature[] = [
     vi: { title: 'Studio hình nền AI', desc: 'Khám phá và lưu những hình nền huyền ảo, được gợi ý riêng theo hồ sơ cá nhân của bạn.' },
     en: { title: 'AI wallpaper studio', desc: 'Discover and save mystical wallpapers, suggested specifically for your personal profile.' },
     tagVi: 'CHỈ TRÊN APP', tagEn: 'APP ONLY',
+  },
+  {
+    vi: { title: 'Máy tính thần số học', desc: 'Tự tính các chỉ số từ họ tên hoặc ngày sinh và xem từng bước của phép tính.' },
+    en: { title: 'Numerology calculators', desc: 'Calculate your numbers from your name or birth date and follow the math step by step.' },
+    tagVi: 'TRÊN WEB', tagEn: 'ON THE WEB', href: '/life-path-number-calculator',
   },
   {
     vi: { title: 'Hồ sơ linh hoạt', desc: 'Dùng ngay ở chế độ khách, hoặc đăng nhập để đồng bộ hồ sơ và lịch sử trên mọi thiết bị.' },
@@ -109,6 +124,10 @@ export function AppPromoPage({ locale }: { locale: string }) {
             );
           })}
         </div>
+
+        <p className="app-promo-note">
+          <Link href={localePrefix + '/blog'}>{vi ? 'Đọc blog tâm linh' : 'Read the spirituality blog'}</Link>
+        </p>
 
         <div className="app-promo-footer-cta">
           <p className="batch-kicker">{vi ? 'SẴN SÀNG BẮT ĐẦU?' : 'READY TO BEGIN?'}</p>

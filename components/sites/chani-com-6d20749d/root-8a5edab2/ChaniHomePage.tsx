@@ -1,5 +1,7 @@
 "use client";
 
+import { BlogLinks } from '@/components/blog/BlogLinks';
+
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -562,6 +564,7 @@ export default function ChaniHomePage() {
         <div className="newsletter"><strong>{isVietnamese ? "ĐĂNG KÝ NHẬN BẢN TIN" : "SUBSCRIBE TO OUR NEWSLETTER"}</strong><div><input placeholder="yourname@email.com" /><button>{isVietnamese ? "ĐĂNG KÝ" : "SIGN UP"}</button></div></div>
         <p className="copyright">© NUMELYRA 2026</p>
       </footer>
+      <BlogLinks locale={locale} />
     </main>
   );
 }

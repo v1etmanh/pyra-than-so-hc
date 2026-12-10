@@ -1,5 +1,7 @@
 'use client';
 
+import { BlogLinks } from '@/components/blog/BlogLinks';
+
 import { useLocale } from 'next-intl';
 import PyraHeader from '@/components/sites/chani-com-6d20749d/shared/PyraHeader';
 import { useBaziLove } from '@/hooks/use-bazi-love';
@@ -302,6 +304,7 @@ export function BaziLovePage() {
           </aside>
         </div>
       </div>
+      <BlogLinks locale={locale} pillar="/love-compatibility" />
     </div>
   );
 }
