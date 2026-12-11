@@ -22,7 +22,7 @@
     "pillarPath": "/expression-number-calculator",
     "entity": "expression-number-calculator",
     "source": "gsc",
-    "status": "pending",
+    "status": "published",
     "score": 21,
     "gscMetrics": {
       "impressions": 21,
@@ -31,7 +31,9 @@
       "position": 67.3,
       "window": "2026-11-12..2026-12-09"
     },
-    "addedAt": "2026-12-11T06:36:32.566Z"
+    "addedAt": "2026-12-11T06:36:32.566Z",
+    "publishedSlug": "expression-number-calculator-guide",
+    "publishedAt": "2026-12-11T12:09:47.052Z"
   },
   {
     "keyword": "personal year number calculator",

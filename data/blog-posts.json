@@ -1,5 +1,23 @@
 [
   {
+    "slug": "expression-number-calculator-guide",
+    "keyword": "expression number calculator",
+    "locale": "en",
+    "category": "core_numbers",
+    "categoryLabel": "Core Name & Birth Numbers",
+    "entity": "expression-number-calculator",
+    "pillarPath": "/expression-number-calculator",
+    "secondaryPillarPath": "/life-path-number-calculator",
+    "calculatorWidget": "expression",
+    "title": "Expression Number Calculator: How to Find Your Destiny Number",
+    "metaDescription": "Learn how to calculate your Expression Number from your full birth name using the Pythagorean chart, with worked examples, meanings for 1–9 and master numbers, and a free calculator.",
+    "excerpt": "Your Expression Number reveals the natural talents and working style encoded in your full birth name. Here is the exact Pythagorean method, a worked example, and what each result means in career, love, and communication.",
+    "readingTimeMinutes": 8,
+    "wordCount": 1741,
+    "publishedAt": "2026-12-11T12:09:47.052Z",
+    "updatedAt": "2026-12-11T12:09:47.052Z"
+  },
+  {
     "slug": "master-number-22-vs-life-path-4-key-differences",
     "keyword": "master number 22 vs life path 4 key differences",
     "locale": "en",
