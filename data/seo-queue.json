@@ -1,5 +1,73 @@
 [
   {
+    "keyword": "life path number calculator",
+    "category": "life_path",
+    "pillarPath": "/life-path-number-calculator",
+    "entity": "life-path-number",
+    "source": "gsc",
+    "status": "pending",
+    "score": 25,
+    "gscMetrics": {
+      "impressions": 25,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 74,
+      "window": "2026-11-12..2026-12-09"
+    },
+    "addedAt": "2026-12-11T06:36:32.567Z"
+  },
+  {
+    "keyword": "expression number calculator",
+    "category": "core_numbers",
+    "pillarPath": "/expression-number-calculator",
+    "entity": "expression-number-calculator",
+    "source": "gsc",
+    "status": "pending",
+    "score": 21,
+    "gscMetrics": {
+      "impressions": 21,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 67.3,
+      "window": "2026-11-12..2026-12-09"
+    },
+    "addedAt": "2026-12-11T06:36:32.566Z"
+  },
+  {
+    "keyword": "personal year number calculator",
+    "category": "yearly_cycles",
+    "pillarPath": "/personal-year-number-calculator",
+    "entity": "personal-year-number",
+    "source": "gsc",
+    "status": "pending",
+    "score": 13,
+    "gscMetrics": {
+      "impressions": 13,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 83.5,
+      "window": "2026-11-12..2026-12-09"
+    },
+    "addedAt": "2026-12-11T06:36:32.567Z"
+  },
+  {
+    "keyword": "life path calculator",
+    "category": "life_path",
+    "pillarPath": "/life-path-number-calculator",
+    "entity": "life-path-calculator",
+    "source": "gsc",
+    "status": "pending",
+    "score": 10,
+    "gscMetrics": {
+      "impressions": 10,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 65.2,
+      "window": "2026-11-12..2026-12-09"
+    },
+    "addedAt": "2026-12-11T06:36:32.567Z"
+  },
+  {
     "keyword": "expression number 7 career paths and hidden talents",
     "category": "core_numbers",
     "pillarPath": "/expression-number-calculator",
@@ -45,9 +113,11 @@
     "pillarPath": "/indicators",
     "entity": "pair-4-22",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 95,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "master-number-22-vs-life-path-4-key-differences",
+    "publishedAt": "2026-12-11T06:36:47.597Z"
   },
   {
     "keyword": "how to calculate expression number with middle name",
