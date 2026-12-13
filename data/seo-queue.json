@@ -5,7 +5,7 @@
     "pillarPath": "/life-path-number-calculator",
     "entity": "life-path-number",
     "source": "gsc",
-    "status": "pending",
+    "status": "published",
     "score": 25,
     "gscMetrics": {
       "impressions": 25,
@@ -14,7 +14,9 @@
       "position": 74,
       "window": "2026-11-12..2026-12-09"
     },
-    "addedAt": "2026-12-11T06:36:32.567Z"
+    "addedAt": "2026-12-11T06:36:32.567Z",
+    "publishedSlug": "life-path-number-calculator-guide",
+    "publishedAt": "2026-12-13T10:05:01.747Z"
   },
   {
     "keyword": "expression number calculator",
