@@ -1,5 +1,23 @@
 [
   {
+    "slug": "life-path-calculator-guide",
+    "keyword": "life path calculator",
+    "locale": "en",
+    "category": "life_path",
+    "categoryLabel": "Life Path Numbers",
+    "entity": "life-path-calculator",
+    "pillarPath": "/life-path-number-calculator",
+    "secondaryPillarPath": "/indicators",
+    "calculatorWidget": "life-path",
+    "title": "Life Path Calculator: Find Your Number & What It Really Means",
+    "metaDescription": "Use our life path calculator to find your Life Path number from your birth date. Step-by-step examples, master numbers 11, 22, 33, and practical meanings for 1–9.",
+    "excerpt": "A clear, practical guide to using a life path calculator. Learn the exact Pythagorean method, avoid common mistakes, and interpret your Life Path number for career, relationships, and personal growth.",
+    "readingTimeMinutes": 7,
+    "wordCount": 1414,
+    "publishedAt": "2026-12-14T10:52:33.269Z",
+    "updatedAt": "2026-12-14T10:52:33.269Z"
+  },
+  {
     "slug": "life-path-number-calculator-guide",
     "keyword": "life path number calculator",
     "locale": "en",
