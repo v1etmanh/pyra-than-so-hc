@@ -1,5 +1,23 @@
 [
   {
+    "slug": "personal-year-number-calculator",
+    "keyword": "personal year number calculator",
+    "locale": "en",
+    "category": "yearly_cycles",
+    "categoryLabel": "Personal Year & Cycles",
+    "entity": "personal-year-number",
+    "pillarPath": "/personal-year-number-calculator",
+    "secondaryPillarPath": "/life-path-number-calculator",
+    "calculatorWidget": "personal-year",
+    "title": "Personal Year Number Calculator: Formula, 2026 & 2027 Examples",
+    "metaDescription": "Learn how to calculate your Personal Year number with our simple formula, worked 2026 and 2027 examples, and practical meaning for years 1 through 9.",
+    "excerpt": "Your Personal Year number reveals the theme of your current 9-year cycle. Use our clear formula and worked examples to calculate 2026 and 2027, then apply the insight to career, relationships, and personal growth.",
+    "readingTimeMinutes": 8,
+    "wordCount": 1732,
+    "publishedAt": "2026-12-15T10:49:13.959Z",
+    "updatedAt": "2026-12-15T10:49:13.959Z"
+  },
+  {
     "slug": "life-path-calculator-guide",
     "keyword": "life path calculator",
     "locale": "en",
