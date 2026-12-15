@@ -179,9 +179,11 @@
     "pillarPath": "/indicators",
     "entity": "chaldean-vs-pythagorean",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 92,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "pythagorean-vs-chaldean-numerology-which-is-more-accurate",
+    "publishedAt": "2026-12-15T16:54:22.383Z"
   },
   {
     "keyword": "soul urge number 6 relationships and emotional needs",
