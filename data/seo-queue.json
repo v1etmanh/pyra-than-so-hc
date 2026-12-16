@@ -231,9 +231,11 @@
     "pillarPath": "/indicators",
     "entity": "num-33",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 89,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "master-number-33-signs-walking-your-path",
+    "publishedAt": "2026-12-16T06:33:42.991Z"
   },
   {
     "keyword": "expression number 11 meaning purpose and struggles",
