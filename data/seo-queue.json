@@ -137,9 +137,11 @@
     "pillarPath": "/expression-number-calculator",
     "entity": "middle-name-expression",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 94,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "how-to-calculate-expression-number-with-middle-name",
+    "publishedAt": "2026-12-17T18:26:14.470Z"
   },
   {
     "keyword": "life path 5 and 9 compatibility strengths and challenges",
