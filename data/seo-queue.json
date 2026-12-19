@@ -163,9 +163,11 @@
     "pillarPath": "/life-path-number-calculator",
     "entity": "num-3",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 93,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "life-path-3-career-best-jobs-creative-thinkers",
+    "publishedAt": "2026-12-19T17:38:03.912Z"
   },
   {
     "keyword": "personal year 5 career changes and travel opportunities",
