@@ -223,9 +223,11 @@
     "pillarPath": "/life-path-number-calculator",
     "entity": "num-1",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 90,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "life-path-1-leadership-style-strengths-and-blind-spots",
+    "publishedAt": "2026-12-23T03:25:50.136Z"
   },
   {
     "keyword": "personal year 2 relationships patience and emotional growth",
