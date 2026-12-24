@@ -177,9 +177,11 @@
     "pillarPath": "/personal-year-number-calculator",
     "entity": "num-5",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 93,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "personal-year-5-career-changes-travel-opportunities",
+    "publishedAt": "2026-12-24T03:30:06.810Z"
   },
   {
     "keyword": "pythagorean vs chaldean numerology which is more accurate",
