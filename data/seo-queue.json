@@ -361,9 +361,11 @@
     "pillarPath": "/indicators",
     "entity": "karmic-debts",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 85,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "karmic-debt-numbers-13-14-16-19-how-to-spot-them-in-your-chart",
+    "publishedAt": "2026-12-25T03:14:20.849Z"
   },
   {
     "keyword": "how to find your soul urge number from full birth name",
