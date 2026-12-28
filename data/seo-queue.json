@@ -401,9 +401,11 @@
     "pillarPath": "/life-path-number-calculator",
     "entity": "num-4",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 84,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "life-path-4-work-ethic-stability-overcoming-rigidity",
+    "publishedAt": "2026-12-28T23:22:19.092Z"
   },
   {
     "keyword": "personal year 4 building foundations habits and long term plans",
