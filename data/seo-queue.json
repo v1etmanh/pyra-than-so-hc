@@ -343,9 +343,11 @@
     "pillarPath": "/life-path-number-calculator",
     "entity": "num-9",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 86,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "life-path-9-humanitarian-purpose-career-boundaries",
+    "publishedAt": "2026-12-28T02:58:11.437Z"
   },
   {
     "keyword": "personal year 8 money career breakthroughs and responsibility",
