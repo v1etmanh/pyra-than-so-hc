@@ -481,9 +481,11 @@
     "pillarPath": "/indicators",
     "entity": "angel-1111",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 80,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "seeing-1111-numerology-connection-master-number-11",
+    "publishedAt": "2026-12-30T03:35:34.292Z"
   },
   {
     "keyword": "maturity number meaning when does it activate after age 35",
