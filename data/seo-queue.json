@@ -519,9 +519,11 @@
     "pillarPath": "/life-path-number-calculator",
     "entity": "num-6",
     "source": "seed",
-    "status": "pending",
+    "status": "published",
     "score": 79,
-    "addedAt": "2026-12-10T00:00:00.000Z"
+    "addedAt": "2026-12-10T00:00:00.000Z",
+    "publishedSlug": "life-path-6-nurturing-leadership-healthy-boundaries",
+    "publishedAt": "2027-01-01T20:52:48.890Z"
   },
   {
     "keyword": "personal year 6 love marriage family and home decisions",
